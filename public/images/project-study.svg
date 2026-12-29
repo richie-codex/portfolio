@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Study Habit System preview">
+  <rect width="800" height="500" fill="#F1F5F9" />
+  <rect x="48" y="48" width="704" height="404" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="80" y="84" width="640" height="64" rx="8" fill="#15803D" />
+  <text x="108" y="124" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">STUDY HABIT SYSTEM</text>
+  <rect x="110" y="280" width="76" height="120" rx="6" fill="#15803D" />
+  <rect x="220" y="230" width="76" height="170" rx="6" fill="#15803D" />
+  <rect x="330" y="200" width="76" height="200" rx="6" fill="#F97316" />
+  <rect x="440" y="250" width="76" height="150" rx="6" fill="#15803D" />
+  <rect x="550" y="180" width="76" height="220" rx="6" fill="#15803D" />
+</svg>

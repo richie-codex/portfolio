@@ -1,0 +1,159 @@
+// Prisma schema defining the database models and performance indexes
+// Uses SQLite locally for zero-config development and can be switched to PostgreSQL in production
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Singleton table storing editable portfolio, CV, contact, and notification settings
+model SiteSettings {
+  id                      Int      @id @default(1)
+  fullName                String
+  headline                String
+  subHeadline             String
+  university              String
+  academicLevel           String
+  location                String
+  email                   String
+  phone                   String
+  whatsapp                String
+  githubUrl               String
+  linkedinUrl             String   @default("")
+  websiteUrl              String   @default("")
+  profileImageUrl         String   @default("/images/profile-placeholder.svg")
+  cvFileUrl               String   @default("")
+  aboutBio                String
+  cvSummary               String
+  skillsJson              String
+  coursesJson             String
+  experienceJson          String
+  emailNotificationMode   String   @default("gmail_smtp")
+  notificationTargetEmail String   @default("appiahrichmondjunior26@gmail.com")
+  smtpAppPassword         String   @default("")
+  notifyOnSignup          Boolean  @default(true)
+  notifyOnMessage         Boolean  @default(true)
+  notifyOnComment         Boolean  @default(true)
+  adminUsername           String   @default("richie@gmail.com")
+  adminPasswordHash       String
+  updatedAt               DateTime @updatedAt
+}
+
+// Registered client and visitor accounts created via the Sign Up page
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  phone        String
+  email        String        @unique
+  passwordHash String
+  role         String        @default("client")
+  createdAt    DateTime      @default(now())
+  lastLoginAt  DateTime?
+  messages     Message[]
+  comments     Comment[]
+  activities   ActivityLog[]
+
+  @@index([createdAt])
+}
+
+// Software systems, websites, and brand projects managed exclusively by the Administrator
+model Project {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String
+  category    String
+  summary     String
+  techStack   String
+  imageUrl    String
+  liveUrl     String   @default("")
+  repoUrl     String   @default("")
+  fileUrl     String   @default("")
+  audioUrl    String   @default("")
+  featured    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([featured, sortOrder])
+}
+
+// Blog and Vlog articles supporting photos, live-playing inline videos, and downloadable files
+model BlogPost {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique
+  title     String
+  summary   String
+  content   String
+  mediaType String    @default("image")
+  imageUrl  String    @default("")
+  videoUrl  String    @default("")
+  audioUrl  String    @default("")
+  fileUrl   String    @default("")
+  published Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  comments  Comment[]
+
+  @@index([published, createdAt])
+}
+
+// Signed-in user comments on blog and vlog posts
+model Comment {
+  id        Int      @id @default(autoincrement())
+  body      String
+  createdAt DateTime @default(now())
+  postId    Int
+  userId    Int
+  post      BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@index([userId])
+}
+
+// Direct client messages sent from the portal or contact area and admin replies
+model Message {
+  id         Int       @id @default(autoincrement())
+  subject    String
+  body       String
+  adminReply String    @default("")
+  repliedAt  DateTime?
+  isRead     Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([isRead, createdAt])
+}
+
+// Audit trail for admin supervision of user signups, logins, comments, and messages
+model ActivityLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  actorName String
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+// Admin notification center entries paired with Gmail email delivery tracking
+model Notification {
+  id          Int      @id @default(autoincrement())
+  type        String
+  title       String
+  summary     String
+  emailStatus String   @default("pending")
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([isRead, createdAt])
+}

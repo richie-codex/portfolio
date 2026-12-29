@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
+/* Global theme tokens enforcing white background, green navbar, and orange menu accents */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --green-nav: #15803D;
+  --green-dark: #166534;
+  --orange-accent: #f97316;
+  --orange-hover: #ea580c;
+  --surface-card: #ffffff;
+  --surface-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
 }
 
 @theme inline {
@@ -12,15 +20,101 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base body styling with clean white background, responsive viewport safety, and smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+/* Prevent iPhone Safari auto-zoom when tapping form controls on mobile screens */
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth entrance and modal animations applied across sections, cards, and dialogs */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-section {
+  animation: fadeSlideUp 0.45s ease-out both;
+}
+
+.animate-modal {
+  animation: modalScaleIn 0.24s ease-out both;
+}
+
+.animate-menu {
+  animation: slideDownMenu 0.22s ease-out both;
+}
+
+/* Single-color card hover lift with smooth transition */
+.card-interactive {
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(15, 76, 92, 0.08);
+  border-color: #15803D;
+}
+
+/* Print stylesheet ensuring the CV page prints cleanly for job interviews */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-full {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
 }

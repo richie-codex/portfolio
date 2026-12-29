@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Database System preview">
+  <rect width="800" height="500" fill="#15803D" />
+  <rect x="48" y="48" width="704" height="404" rx="16" fill="#FFFFFF" />
+  <rect x="48" y="48" width="704" height="56" rx="16" fill="#15803D" />
+  <circle cx="88" cy="76" r="8" fill="#F97316" />
+  <circle cx="116" cy="76" r="8" fill="#FFFFFF" opacity="0.6" />
+  <rect x="88" y="136" width="624" height="52" rx="8" fill="#F1F5F9" />
+  <rect x="88" y="208" width="192" height="200" rx="8" fill="#F1F5F9" />
+  <rect x="304" y="208" width="408" height="200" rx="8" fill="#F1F5F9" />
+  <rect x="336" y="240" width="344" height="24" rx="4" fill="#15803D" opacity="0.2" />
+  <rect x="336" y="284" width="344" height="24" rx="4" fill="#15803D" opacity="0.15" />
+  <rect x="336" y="328" width="240" height="24" rx="4" fill="#F97316" opacity="0.85" />
+  <text x="116" y="168" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#15803D">DATABASE MANAGEMENT SYSTEM</text>
+</svg>

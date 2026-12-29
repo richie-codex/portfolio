@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="NEXTMOVE FASHION brand story preview">
+  <rect width="800" height="450" fill="#F1F5F9" />
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#FFFFFF" stroke="#15803D" stroke-width="3" />
+  <rect x="76" y="76" width="648" height="200" rx="12" fill="#15803D" />
+  <text x="400" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">NEXTMOVE FASHION</text>
+  <rect x="300" y="316" width="200" height="46" rx="8" fill="#F97316" />
+  <text x="400" y="345" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">BRAND JOURNAL</text>
+</svg>

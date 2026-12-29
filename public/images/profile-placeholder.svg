@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Portrait placeholder">
+  <!-- Clean single-tone light background with green and orange geometric portrait frame -->
+  <rect width="400" height="400" fill="#F8FAFC" />
+  <circle cx="200" cy="154" r="70" fill="#15803D" />
+  <path d="M80 364 C80 280 134 242 200 242 C266 242 320 280 320 364 Z" fill="#15803D" />
+  <rect x="20" y="20" width="360" height="360" rx="24" fill="none" stroke="#F97316" stroke-width="4" />
+</svg>

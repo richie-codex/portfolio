@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Library System preview">
+  <rect width="800" height="500" fill="#F1F5F9" />
+  <rect x="48" y="48" width="704" height="404" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="80" y="84" width="640" height="64" rx="8" fill="#15803D" />
+  <text x="108" y="124" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">DIGITAL LIBRARY SYSTEM</text>
+  <rect x="80" y="180" width="640" height="48" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="80" y="252" width="196" height="160" rx="8" fill="#15803D" />
+  <rect x="302" y="252" width="196" height="160" rx="8" fill="#F97316" />
+  <rect x="524" y="252" width="196" height="160" rx="8" fill="#15803D" />
+</svg>
