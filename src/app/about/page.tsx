@@ -47,11 +47,11 @@ export default async function AboutPage() {
       {/* Header card showing public About info without exposing direct contact or client CV controls */}
       <section className="animate-section print-full rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-5 sm:text-left">
             <img
               src={profile.profileImageUrl}
               alt={profile.fullName}
-              className="h-24 w-24 rounded-xl border border-slate-200 object-cover"
+              className="h-24 w-24 rounded-full border-2 border-[#15803D] object-cover object-top sm:rounded-xl sm:border sm:border-slate-200"
             />
             <div>
               <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">

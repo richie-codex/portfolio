@@ -1,4 +1,4 @@
-// Clean public Home page with pure white layout, zero icons/emojis, and single name presentation
+// Clean public Home page with mobile-first top profile picture, pure white layout, and single name presentation
 import Link from "next/link";
 import {
   getPublicBlogPosts,
@@ -24,58 +24,58 @@ export default async function HomePage() {
 
   return (
     <div className="bg-white">
-      {/* Clean Hero section with single name on left and portrait picture card on right */}
+      {/* Hero section: compact portrait at top on phones, right-aligned portrait on tablet/desktop */}
       <section className="animate-section border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.25fr_0.75fr] lg:px-8 lg:py-20">
-          <div>
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-[1.3fr_0.7fr] md:gap-10 lg:px-8 lg:py-16">
+          {/* Portrait card ordered first on mobile so photo sits cleanly on top before text */}
+          <div className="order-first flex justify-center md:order-last md:justify-end">
+            <div className="card-interactive h-28 w-28 overflow-hidden rounded-full border-2 border-[#15803D] bg-white p-1 sm:h-36 sm:w-36 md:h-64 md:w-64 md:rounded-2xl md:border md:border-slate-200 md:p-3 lg:h-72 lg:w-72">
+              <div className="h-full w-full overflow-hidden rounded-full bg-white md:rounded-xl">
+                <img
+                  src={profile.profileImageUrl}
+                  alt={profile.fullName}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center md:text-left">
             <p className="inline-block rounded-md border border-slate-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-800">
               {profile.academicLevel}
             </p>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               {profile.fullName}
             </h1>
             {profile.headline && (
-              <p className="mt-3 text-lg font-semibold text-[#15803D] sm:text-xl">
+              <p className="mt-2 text-base font-semibold text-[#15803D] sm:text-xl">
                 {profile.headline}
               </p>
             )}
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base md:mx-0">
               {briefIntro}
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
               <Link
                 href="/projects"
-                className="inline-flex items-center rounded-md bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-slate-800"
+                className="inline-flex min-h-[44px] items-center rounded-md bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-slate-800"
               >
                 View Projects
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition duration-200 hover:border-slate-900"
+                className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition duration-200 hover:border-slate-900"
               >
                 About Me
               </Link>
-            </div>
-          </div>
-
-          {/* Clean single-color white portrait picture card without duplicate name or university text */}
-          <div className="flex justify-center md:justify-end">
-            <div className="card-interactive w-full max-w-xs overflow-hidden rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="aspect-square overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <img
-                  src={profile.profileImageUrl}
-                  alt={profile.fullName}
-                  className="h-full w-full object-cover"
-                />
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Featured Projects preview using pure white cards */}
-      <section className="animate-section border-b border-slate-200 bg-white py-14">
+      <section className="animate-section border-b border-slate-200 bg-white py-12 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -99,7 +99,7 @@ export default async function HomePage() {
       </section>
 
       {/* Recent Blog and Vlog updates */}
-      <section className="animate-section bg-white py-14">
+      <section className="animate-section bg-white py-12 sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>

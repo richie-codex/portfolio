@@ -152,6 +152,7 @@ export function AdminDashboardClient() {
   const [newAdminPassword, setNewAdminPassword] = useState("");
   const [newSmtpAppPassword, setNewSmtpAppPassword] = useState("");
   const [testingEmail, setTestingEmail] = useState(false);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
   const [replyDrafts, setReplyDrafts] = useState<Record<number, string>>({});
 
   // Project editor form state
@@ -178,8 +179,8 @@ export function AdminDashboardClient() {
     slug: "",
     summary: "",
     content: "",
-    mediaType: "image" as "image" | "video" | "audio" | "both",
-    imageUrl: "/images/blog-tech.svg",
+    mediaType: "both" as "image" | "video" | "audio" | "both",
+    imageUrl: "",
     videoUrl: "",
     audioUrl: "",
     fileUrl: "",
@@ -229,20 +230,31 @@ export function AdminDashboardClient() {
     };
   }, [router]);
 
-  // Upload image or video file and return its local static path
+  // Upload photo, video, audio recording, or document file and return its persisted URL
   async function uploadMediaFile(file: File): Promise<string | null> {
-    const formData = new FormData();
-    formData.append("file", file);
-    const response = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-    const json = await response.json();
-    if (!response.ok) {
-      setErrorMessage(json.error || "File upload failed.");
+    setUploadingMedia(true);
+    setErrorMessage("");
+    setStatusMessage("");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const json = await response.json();
+      if (!response.ok) {
+        setErrorMessage(json.error || "File upload failed.");
+        return null;
+      }
+      setStatusMessage(`Uploaded ${file.name} successfully.`);
+      return json.url as string;
+    } catch {
+      setErrorMessage("Network error while uploading file.");
       return null;
+    } finally {
+      setUploadingMedia(false);
     }
-    return json.url as string;
   }
 
   // Save updated profile, CV courses, contact details, and email settings
@@ -404,8 +416,8 @@ export function AdminDashboardClient() {
       slug: "",
       summary: "",
       content: "",
-      mediaType: "image",
-      imageUrl: "/images/blog-tech.svg",
+      mediaType: "both",
+      imageUrl: "",
       videoUrl: "",
       audioUrl: "",
       fileUrl: "",
@@ -507,7 +519,7 @@ export function AdminDashboardClient() {
     },
     {
       id: "blog",
-      label: `Blog and Vlog (${data.blogPosts.length})`,
+      label: `Pictures, Videos and Blog (${data.blogPosts.length})`,
       icon: <BookOpen className="h-4 w-4" />,
     },
     {
@@ -1168,9 +1180,40 @@ export function AdminDashboardClient() {
                 onError={(msg) => setErrorMessage(msg)}
               />
 
+              {uploadingMedia && (
+                <p className="text-xs font-semibold text-[#F97316]">
+                  Uploading media file... Please wait.
+                </p>
+              )}
+
+              {(blogForm.imageUrl || blogForm.videoUrl) && (
+                <div className="space-y-2 rounded-lg border border-slate-200 bg-white p-3">
+                  <p className="text-xs font-semibold text-slate-700">
+                    Media Preview
+                  </p>
+                  {blogForm.imageUrl && (
+                    <img
+                      src={blogForm.imageUrl}
+                      alt="Uploaded preview"
+                      className="max-h-40 w-full rounded-md object-cover"
+                    />
+                  )}
+                  {blogForm.videoUrl && (
+                    <video
+                      controls
+                      preload="metadata"
+                      className="aspect-video w-full rounded-md bg-black"
+                    >
+                      <source src={blogForm.videoUrl} />
+                    </video>
+                  )}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#166534]"
+                disabled={uploadingMedia}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#166534] disabled:opacity-60"
               >
                 <Save className="h-4 w-4" />
                 Save Blog Post
