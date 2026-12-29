@@ -5,8 +5,8 @@
 - **Academic Status:** Level 300 Student, BSc. Information Technology Education, University of Skills Training and Entrepreneurial Development (USTED)
 - **Roles & Brand:** Software Developer, Web Designer, IT Instructor, Founder of NEXTMOVE FASHION
 - **Location:** Kumasi, Ghana
-- **Contact Email:** `appiahrichmondjunior20@gmail.com`
-- **Contact Phone / WhatsApp:** `0599751141` (`+233 59 975 1141`)
+- **Contact Email:** `appiahrichmondjunior26@gmail.com`
+- **Contact Phone / WhatsApp:** `0597168759` (`+233 59 716 8759`)
 - **GitHub:** `richie-codex` (plus editable social links for LinkedIn and other platforms)
 - **Primary Goals:**
   1. Rank `Appiah Richmond Junior` clearly on Google, Safari, and other search engines.
@@ -64,7 +64,7 @@ Additional auth/portal entry links:
   - Allows sending direct messages to Appiah Richmond Junior anytime and viewing sent messages and admin replies.
 
 ## 5. Admin Dashboard (`/admin/login`, `/admin`)
-- **Initial Credentials:** Username `RICHIE`, Password `LORD` (seeded securely and changeable inside Admin Settings or `.env`).
+- **Admin Credentials:** Managed via `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables and changeable anytime inside Admin Settings.
 - **Content Management (Update Everything):**
   - Profile, Hero bio, About text, USTED Education, Relevant Coursework, Skills, and Social links
   - Projects CRUD (title, summary, category, image upload or URL, live URL, repository URL)

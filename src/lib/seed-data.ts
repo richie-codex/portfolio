@@ -1,4 +1,5 @@
 // Minimal idempotent initializer creating only the singleton SiteSettings record with zero dummy projects or posts
+import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { SITE_DEFAULTS } from "@/config/site-defaults";
@@ -23,7 +24,8 @@ async function runMinimalInit(): Promise<void> {
 
   if (!existingSettings) {
     const adminUsername = process.env.ADMIN_USERNAME || "richie@gmail.com";
-    const adminPassword = process.env.ADMIN_PASSWORD || "LORD";
+    const adminPassword =
+      process.env.ADMIN_PASSWORD || crypto.randomBytes(16).toString("hex");
     const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
 
     try {

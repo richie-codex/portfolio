@@ -19,12 +19,18 @@ export interface SessionPayload {
   exp: number;
 }
 
-// Resolve the HMAC secret from environment variables with a development fallback
+// Ephemeral runtime secret used only when SESSION_SECRET env var is omitted in local dev
+let ephemeralSecret: string | null = null;
+
+// Resolve the HMAC secret from environment variables without any hardcoded fallback secret
 function getSecret(): string {
-  return (
-    process.env.SESSION_SECRET ||
-    "richie-portfolio-dev-fallback-secret-replace-in-prod"
-  );
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length > 0) {
+    return process.env.SESSION_SECRET.trim();
+  }
+  if (!ephemeralSecret) {
+    ephemeralSecret = crypto.randomBytes(32).toString("hex");
+  }
+  return ephemeralSecret;
 }
 
 // Create a base64url encoded token paired with an HMAC-SHA256 signature

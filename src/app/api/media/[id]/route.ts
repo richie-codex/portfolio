@@ -14,12 +14,15 @@ export async function GET(
   }
 
   const safeName = asset.fileName.replace(/["\r\n]/g, "");
+  const isSvg = asset.mimeType.toLowerCase().includes("svg");
   return new NextResponse(Buffer.from(asset.data), {
     status: 200,
     headers: {
       "Content-Type": asset.mimeType,
       "Content-Length": String(asset.size),
       "Content-Disposition": `inline; filename="${safeName}"`,
+      "X-Content-Type-Options": "nosniff",
+      ...(isSvg ? { "Content-Security-Policy": "sandbox" } : {}),
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });
