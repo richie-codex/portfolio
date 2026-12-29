@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { getPublicSiteProfile } from "@/lib/data";
+import { getSiteUrl } from "@/lib/site-url";
 import { Navbar } from "@/components/Navbar";
 import { HeaderAuthSlot } from "@/components/HeaderAuthSlot";
 import { Footer } from "@/components/Footer";
@@ -21,7 +22,7 @@ const geistMono = Geist_Mono({
 // Dynamic root metadata optimizing personal search recognition across Google, Safari, and social platforms
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getPublicSiteProfile();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   return {
     metadataBase: new URL(siteUrl),
@@ -80,7 +81,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const profile = await getPublicSiteProfile();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   // Structured Schema.org Person graph so Google and other browsers identify Appiah Richmond Junior accurately
   const jsonLd = {

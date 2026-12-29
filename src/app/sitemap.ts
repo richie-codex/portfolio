@@ -1,9 +1,10 @@
 // Dynamic XML sitemap helping Google and other search engines discover all pages and posts
 import type { MetadataRoute } from "next";
 import { getPublicBlogPosts } from "@/lib/data";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
   const posts = await getPublicBlogPosts();
 
   // Static public routes prioritized for personal search visibility

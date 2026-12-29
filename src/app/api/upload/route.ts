@@ -1,11 +1,9 @@
-// Admin file upload endpoint saving photos, live videos, audio recordings, and document files under public/uploads
+// Admin upload endpoint storing photos, videos, audio recordings, and documents in PostgreSQL
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import crypto from "node:crypto";
 import { getAdminSession } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
-// Allowed photo MIME types
 const IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/png",
@@ -14,7 +12,6 @@ const IMAGE_TYPES = new Set([
   "image/svg+xml",
 ]);
 
-// Allowed live-playable video MIME types
 const VIDEO_TYPES = new Set([
   "video/mp4",
   "video/webm",
@@ -22,7 +19,6 @@ const VIDEO_TYPES = new Set([
   "video/quicktime",
 ]);
 
-// Allowed audio and voice recording MIME types
 const AUDIO_TYPES = new Set([
   "audio/mpeg",
   "audio/mp3",
@@ -37,7 +33,6 @@ const AUDIO_TYPES = new Set([
   "audio/x-m4a",
 ]);
 
-// Allowed document and archive MIME types
 const FILE_TYPES = new Set([
   "application/pdf",
   "application/msword",
@@ -52,7 +47,6 @@ const FILE_TYPES = new Set([
   "application/x-zip-compressed",
 ]);
 
-// Fallback extension whitelist for uploaded files and recordings
 const ALLOWED_EXTENSIONS = new Set([
   ".jpg",
   ".jpeg",
@@ -114,30 +108,43 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Unsupported format. Upload photos, videos, audio recordings (MP3, WAV, M4A, WebM), or documents (PDF, DOCX, XLSX, PPTX, TXT, ZIP).",
+            "Unsupported format. Upload photos, videos, audio recordings, or documents (PDF, DOCX, XLSX, PPTX, TXT, ZIP).",
         },
         { status: 400 }
       );
     }
 
-    // Limit uploads to 80 MB so media and document attachments stay fast
-    if (file.size > 80 * 1024 * 1024) {
+    // Keep direct uploads within Vercel Serverless request limits (paste external URL for larger videos)
+    if (file.size > 4 * 1024 * 1024) {
       return NextResponse.json(
-        { error: "File exceeds the 80 MB size limit." },
+        {
+          error:
+            "Direct upload limit is 4 MB on serverless hosting. Compress the file or paste an external video/file URL.",
+        },
         { status: 400 }
       );
     }
 
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadDir, { recursive: true });
+    const resolvedMime =
+      baseMime ||
+      (isImage
+        ? "image/png"
+        : isAudio
+        ? "audio/webm"
+        : isVideo
+        ? "video/mp4"
+        : "application/octet-stream");
 
-    const resolvedExt =
-      ext || (isAudio ? ".webm" : isVideo ? ".mp4" : isImage ? ".png" : ".pdf");
-    const safeName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${resolvedExt}`;
-    const targetPath = path.join(uploadDir, safeName);
+    const bytes = new Uint8Array(await file.arrayBuffer());
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(targetPath, buffer);
+    const asset = await prisma.mediaAsset.create({
+      data: {
+        fileName: file.name,
+        mimeType: resolvedMime,
+        size: bytes.byteLength,
+        data: bytes,
+      },
+    });
 
     const mediaKind = isAudio
       ? "audio"
@@ -148,7 +155,7 @@ export async function POST(request: Request) {
       : "file";
 
     return NextResponse.json({
-      url: `/uploads/${safeName}`,
+      url: `/api/media/${asset.id}`,
       fileName: file.name,
       type: mediaKind,
     });

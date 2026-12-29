@@ -1,35 +1,37 @@
 # Appiah Richmond Junior Portfolio Platform
 
-Personal portfolio, interview-ready CV, clickable project showcase, live vlog/blog, client messaging portal, and full Admin CMS built for **Appiah Richmond Junior** (Level 300, BSc. Information Technology Education at University of Skills Training and Entrepreneurial Development, USTED).
+Personal portfolio, gated contact portal, project showcase, live vlog/blog, and full Admin CMS built for **Appiah Richmond Junior** (Level 300, BSc. Information Technology Education at University of Skills Training and Entrepreneurial Development, USTED).
 
-## Local Setup and Testing
+## Deploying Free on Vercel + Neon PostgreSQL
 
-1. **Install dependencies (already completed):**
-   ```bash
-   npm install
-   npx prisma generate
-   npx prisma db push
-   ```
-2. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+1. **Create a free Neon PostgreSQL database:**
+   - Sign in at [neon.tech](https://neon.tech) (free tier) and create a project.
+   - Copy your PostgreSQL connection string (`postgresql://...sslmode=require`).
 
-3. **Initial Admin Access:**
-   - URL: `/admin/login`
-   - Default Username: `RICHIE`
-   - Default Password: `LORD`
-   - Update your password, profile picture, courses, and email settings inside **Admin Dashboard -> Settings** before public deployment.
+2. **Deploy on Vercel:**
+   - Sign in at [vercel.com](https://vercel.com) with GitHub (`richie-codex`) and import `richie-codex/portfolio`.
+   - In **Environment Variables**, add:
+     - `DATABASE_URL` = your Neon PostgreSQL connection string
+     - `SESSION_SECRET` = a long random string
+     - `ADMIN_USERNAME` = `richie@gmail.com`
+     - `ADMIN_PASSWORD` = your chosen strong admin password
+     - `SMTP_HOST` = `smtp.gmail.com`
+     - `SMTP_PORT` = `587`
+     - `SMTP_USER` = `appiahrichmondjunior26@gmail.com`
+     - `SMTP_PASS` = your 16-character Google App Password (for real Gmail notifications)
+     - `NOTIFICATION_TO_EMAIL` = `appiahrichmondjunior26@gmail.com`
+   - Click **Deploy**. The `vercel-build` script automatically runs `prisma generate`, `prisma db push`, and `next build`.
 
-4. **Enable Live Gmail Notifications:**
-   - Enable 2-Step Verification on `appiahrichmondjunior20@gmail.com`.
-   - Create a Google App Password and set `SMTP_PASS` inside `.env`.
-   - Without `SMTP_PASS`, notifications still save in the Admin Dashboard and print local email previews in the terminal.
+3. **Connect a Custom Domain & Submit to Google Search Console:**
+   - Add your custom domain later under **Vercel -> Project Settings -> Domains** and set `NEXT_PUBLIC_SITE_URL` to your domain.
+   - Open [Google Search Console](https://search.google.com/search-console), verify your live URL, and submit `/sitemap.xml`.
 
-## Deploying Free to Vercel and Connecting a Custom Domain
+## Running Locally with Neon
 
-1. Push this repository to GitHub under `richie-codex`.
-2. Connect the repository on [Vercel](https://vercel.com) (free Hobby tier with global CDN edge caching and automatic HTTPS).
-3. For persistent cloud storage in production, switch `prisma/schema.prisma` datasource to a free cloud database (such as **Neon PostgreSQL** or **Supabase**) and configure your environment variables (`DATABASE_URL`, `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL`, `SMTP_USER`, `SMTP_PASS`).
-4. Add your custom `.com` or `.dev` domain in Vercel Project Settings -> Domains, then submit `https://your-domain/sitemap.xml` in **Google Search Console** so Google and Safari recognize `Appiah Richmond Junior` quickly.
+Paste your Neon `DATABASE_URL` into `.env`, then run:
+```bash
+npx prisma generate
+npx prisma db push
+npm run build
+npm run start
+```

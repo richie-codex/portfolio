@@ -1,12 +1,11 @@
-// Prisma schema defining the database models and performance indexes
-// Uses SQLite locally for zero-config development and can be switched to PostgreSQL in production
+// Prisma schema configured for Neon PostgreSQL on Vercel with indexed tables and persistent media storage
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -156,4 +155,14 @@ model Notification {
   createdAt   DateTime @default(now())
 
   @@index([isRead, createdAt])
+}
+
+// Binary media assets stored in PostgreSQL so uploaded photos, recordings, and files persist on Vercel
+model MediaAsset {
+  id        String   @id @default(cuid())
+  fileName  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
 }
