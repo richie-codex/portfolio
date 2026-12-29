@@ -13,6 +13,7 @@ export const SITE_DEFAULTS = {
   whatsapp: "+233597168759",
   githubUrl: "https://github.com/richie-codex",
   linkedinUrl: "",
+  tiktokUrl: "",
   websiteUrl: "",
   profileImageUrl: "/images/profile-placeholder.svg",
   cvFileUrl: "",

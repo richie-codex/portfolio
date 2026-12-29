@@ -28,6 +28,7 @@ export async function PUT(request: Request) {
       "whatsapp",
       "githubUrl",
       "linkedinUrl",
+      "tiktokUrl",
       "websiteUrl",
       "profileImageUrl",
       "cvFileUrl",

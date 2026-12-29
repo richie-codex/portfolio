@@ -99,9 +99,12 @@ export default async function RootLayout({
       "@type": "PostalAddress",
       addressLocality: profile.location,
     },
-    sameAs: [profile.githubUrl, profile.linkedinUrl, profile.websiteUrl].filter(
-      Boolean
-    ),
+    sameAs: [
+      profile.githubUrl,
+      profile.linkedinUrl,
+      profile.tiktokUrl,
+      profile.websiteUrl,
+    ].filter(Boolean),
   };
 
   return (

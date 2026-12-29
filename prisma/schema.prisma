@@ -23,6 +23,7 @@ model SiteSettings {
   whatsapp                String
   githubUrl               String
   linkedinUrl             String   @default("")
+  tiktokUrl               String   @default("")
   websiteUrl              String   @default("")
   profileImageUrl         String   @default("/images/profile-placeholder.svg")
   cvFileUrl               String   @default("")

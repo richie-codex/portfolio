@@ -34,6 +34,7 @@ export interface ParsedSiteProfile {
   whatsapp: string;
   githubUrl: string;
   linkedinUrl: string;
+  tiktokUrl: string;
   websiteUrl: string;
   profileImageUrl: string;
   cvFileUrl: string;
@@ -75,6 +76,7 @@ export async function getPublicSiteProfile(): Promise<ParsedSiteProfile> {
     whatsapp: row?.whatsapp || SITE_DEFAULTS.whatsapp,
     githubUrl: row?.githubUrl ?? SITE_DEFAULTS.githubUrl,
     linkedinUrl: row?.linkedinUrl ?? SITE_DEFAULTS.linkedinUrl,
+    tiktokUrl: row?.tiktokUrl ?? SITE_DEFAULTS.tiktokUrl,
     websiteUrl: row?.websiteUrl ?? SITE_DEFAULTS.websiteUrl,
     profileImageUrl: row?.profileImageUrl || SITE_DEFAULTS.profileImageUrl,
     cvFileUrl: row?.cvFileUrl ?? SITE_DEFAULTS.cvFileUrl,

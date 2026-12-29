@@ -76,6 +76,18 @@ export function Footer({ profile }: { profile: ParsedSiteProfile }) {
                 </a>
               </li>
             )}
+            {profile.tiktokUrl && (
+              <li>
+                <a
+                  href={profile.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[#15803D]"
+                >
+                  TikTok Profile
+                </a>
+              </li>
+            )}
             <li className="pt-1">
               <Link
                 href="/admin/login"

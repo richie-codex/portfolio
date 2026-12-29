@@ -66,6 +66,7 @@ export async function GET() {
         whatsapp: settings.whatsapp,
         githubUrl: settings.githubUrl,
         linkedinUrl: settings.linkedinUrl,
+        tiktokUrl: settings.tiktokUrl,
         websiteUrl: settings.websiteUrl,
         profileImageUrl: settings.profileImageUrl,
         cvFileUrl: settings.cvFileUrl,

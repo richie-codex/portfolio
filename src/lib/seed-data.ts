@@ -43,6 +43,7 @@ async function runMinimalInit(): Promise<void> {
           whatsapp: SITE_DEFAULTS.whatsapp,
           githubUrl: SITE_DEFAULTS.githubUrl,
           linkedinUrl: SITE_DEFAULTS.linkedinUrl,
+          tiktokUrl: SITE_DEFAULTS.tiktokUrl,
           websiteUrl: SITE_DEFAULTS.websiteUrl,
           profileImageUrl: SITE_DEFAULTS.profileImageUrl,
           cvFileUrl: SITE_DEFAULTS.cvFileUrl,

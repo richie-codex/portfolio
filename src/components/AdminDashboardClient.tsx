@@ -61,6 +61,7 @@ interface AdminData {
     whatsapp: string;
     githubUrl: string;
     linkedinUrl: string;
+    tiktokUrl: string;
     websiteUrl: string;
     profileImageUrl: string;
     cvFileUrl: string;
@@ -1835,16 +1836,34 @@ export function AdminDashboardClient() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700">
-                LinkedIn URL (Add once created)
+                LinkedIn URL
               </label>
               <input
                 type="url"
-                placeholder="https://linkedin.com/in/your-handle"
+                placeholder="https://www.linkedin.com/in/your-handle"
                 value={data.settings.linkedinUrl}
                 onChange={(e) =>
                   setData({
                     ...data,
                     settings: { ...data.settings, linkedinUrl: e.target.value },
+                  })
+                }
+                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                TikTok URL
+              </label>
+              <input
+                type="url"
+                placeholder="https://www.tiktok.com/@your-handle"
+                value={data.settings.tiktokUrl}
+                onChange={(e) =>
+                  setData({
+                    ...data,
+                    settings: { ...data.settings, tiktokUrl: e.target.value },
                   })
                 }
                 className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
